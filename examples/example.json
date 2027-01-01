@@ -1,0 +1,27 @@
+{
+  "MSL_VERSION": "1.0",
+  "ENTRIES": [
+    {
+      "ID": "E001",
+      "CATEGORY": "communication",
+      "PREFER": "Concise responses",
+      "SCOPE": "Routine questions",
+      "UNLESS": "A detailed analysis is requested",
+      "EVIDENCE": "explicit"
+    },
+    {
+      "ID": "E002",
+      "CATEGORY": "learning",
+      "PREFER": "Explanation followed by an exercise",
+      "WHEN": "Learning a new concept"
+    },
+    {
+      "ID": "E003",
+      "CATEGORY": "commands",
+      "COMMAND": {
+        "NAME": "/EXAMPLE",
+        "ACTION": "Give a fictional example"
+      }
+    }
+  ]
+}

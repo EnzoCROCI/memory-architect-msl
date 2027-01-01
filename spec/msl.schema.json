@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "MSL_VERSION",
+    "ENTRIES"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "MSL_VERSION": {
+      "const": "1.0"
+    },
+    "ENTRIES": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": [
+          "ID",
+          "CATEGORY"
+        ],
+        "properties": {
+          "CATEGORY": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "WHEN": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "UNLESS": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "SCOPE": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "REVIEW": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "FACT": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "PREFER": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "REQUIRE": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "AVOID": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "GOAL": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "ID": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,40}$"
+          },
+          "EVIDENCE": {
+            "enum": [
+              "explicit",
+              "inferred",
+              "unverified"
+            ]
+          },
+          "COMMAND": {
+            "type": "object",
+            "required": [
+              "NAME",
+              "ACTION"
+            ],
+            "properties": {
+              "NAME": {
+                "type": "string",
+                "pattern": "^/[A-Z][A-Z0-9_-]{0,39}$"
+              },
+              "ACTION": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "FACT"
+            ]
+          },
+          {
+            "required": [
+              "PREFER"
+            ]
+          },
+          {
+            "required": [
+              "REQUIRE"
+            ]
+          },
+          {
+            "required": [
+              "AVOID"
+            ]
+          },
+          {
+            "required": [
+              "GOAL"
+            ]
+          },
+          {
+            "required": [
+              "COMMAND"
+            ]
+          }
+        ],
+        "allOf": [
+          {
+            "if": {
+              "required": [
+                "FACT"
+              ]
+            },
+            "then": {
+              "required": [
+                "EVIDENCE"
+              ],
+              "properties": {
+                "EVIDENCE": {
+                  "const": "explicit"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
